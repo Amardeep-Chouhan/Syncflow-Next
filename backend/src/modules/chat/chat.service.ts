@@ -65,7 +65,15 @@ export async function listDirectMessages(params: {
       [userId, otherUserId, setLimit]
     );
 
+    const rows = result.rows.slice().reverse();
 
+    return rows.map((row) => ({
+      id: row.id as number,
+      senderUserId: row.sender_user_id as number,
+   
+  
+ 
+}
 
 
 
