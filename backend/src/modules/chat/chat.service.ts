@@ -147,7 +147,12 @@ export async function createDirectMessage(params: {
   }
 
   return {
-    
+    id: fullRow.id as number,
+    senderUserId: fullRow.sender_user_id as number,
+    recipientUserId: fullRow.recipient_user_id as number,
+    body: (fullRow.body as string) ?? null,
+    imageUrl: (fullRow.image_url as string) ?? null,
+    createdAt: (fullRow.created_at as Date).toISOString(),
     
     
   };
