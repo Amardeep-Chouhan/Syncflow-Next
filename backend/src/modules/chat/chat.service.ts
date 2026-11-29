@@ -79,7 +79,12 @@ export async function listDirectMessages(params: {
         handle: (row.sender_handle as string) ?? null,
         avatarUrl: (row.sender_avatar as string) ?? null,
       },
-  
+      recipient: {
+        displayName: (row.recipient_display_name as string) ?? null,
+        handle: (row.recipient_handle as string) ?? null,
+        avatarUrl: (row.recipient_avatar as string) ?? null,
+      },
+    }));
  
 }
 
