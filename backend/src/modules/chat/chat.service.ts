@@ -116,7 +116,29 @@ export async function createDirectMessage(params: {
 
   const row = insertRes.rows[0];
 
-
+  const fullRes = await query(
+    `
+         SELECT
+              dm.id,
+              dm.sender_user_id,
+              dm.recipient_user_id,
+              dm.body,
+              dm.image_url,
+              dm.created_at,
+              s.display_name AS sender_display_name,
+              s.handle AS sender_handle,
+              s.avatar_url AS sender_avatar,
+              r.display_name AS recipient_display_name,
+              r.handle AS recipient_handle,
+              r.avatar_url AS recipient_avatar
+            FROM direct_messages dm
+            JOIN users s ON s.id = dm.sender_user_id
+            JOIN users r ON r.id = dm.recipient_user_id
+            WHERE dm.id = $1
+            LIMIT 1
+        `,
+    [row.id]
+  );
 
 
 
