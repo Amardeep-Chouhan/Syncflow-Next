@@ -105,7 +105,16 @@ export async function createDirectMessage(params: {
     throw new Error("Message body or image is required");
   }
 
+  const insertRes = await query(
+    `
+        INSERT INTO direct_messages (sender_user_id, recipient_user_id, body, image_url)
+        VALUES ($1, $2, $3, $4)
+        RETURNING id, created_at
+        `,
+    [senderUserId, recipientUserId, trimmedBody || null, setImageUrl]
+  );
 
+  const row = insertRes.rows[0];
 
 
 
