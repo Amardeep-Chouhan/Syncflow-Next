@@ -13,7 +13,8 @@ export async function listChatUsers(currentUserId: number) {
             WHERE id <> $1
             ORDER BY COALESCE(display_name, handle, 'User') ASC
             `,
- 
+      [currentUserId]
+    );
 
 
 
