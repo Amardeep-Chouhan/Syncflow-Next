@@ -21,7 +21,11 @@ export async function listChatUsers(currentUserId: number) {
       displayName: (row.display_name as string) ?? null,
       handle: (row.handle as string) ?? null,
       avatarUrl: (row.avatar_url as string) ?? null,
-
+    }));
+  } catch (err) {
+    throw err;
+  }
+}
 
 
 
