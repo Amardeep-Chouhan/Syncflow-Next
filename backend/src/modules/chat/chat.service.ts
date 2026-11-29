@@ -36,7 +36,14 @@ export async function listDirectMessages(params: {
     const { userId, otherUserId, limit } = params;
     const setLimit = Math.min(Math.max(limit || 50, 1), 200);
 
-   
+    const result = await query(
+      `
+            SELECT
+              dm.id,
+              dm.sender_user_id,
+              dm.recipient_user_id,
+              dm.body,
+        
 
 
 
