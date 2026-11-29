@@ -43,6 +43,14 @@ export async function listDirectMessages(params: {
               dm.sender_user_id,
               dm.recipient_user_id,
               dm.body,
+              dm.image_url,
+              dm.created_at,
+              s.display_name AS sender_display_name,
+              s.handle AS sender_handle,
+              s.avatar_url AS sender_avatar,
+              r.display_name AS recipient_display_name,
+              r.handle AS recipient_handle,
+              r.avatar_url AS recipient_avatar
         
 
 
