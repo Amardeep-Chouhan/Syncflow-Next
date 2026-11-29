@@ -51,7 +51,15 @@ export async function listDirectMessages(params: {
               r.display_name AS recipient_display_name,
               r.handle AS recipient_handle,
               r.avatar_url AS recipient_avatar
-        
+            FROM direct_messages dm
+            JOIN users s ON s.id = dm.sender_user_id
+            JOIN users r ON r.id = dm.recipient_user_id
+            WHERE
+              (dm.sender_user_id = $1 AND dm.recipient_user_id = $2)
+              OR
+              (dm.sender_user_id = $2 AND dm.recipient_user_id = $1)
+            ORDER BY dm.created_at DESC
+   
 
 
 
