@@ -153,7 +153,11 @@ export async function createDirectMessage(params: {
     body: (fullRow.body as string) ?? null,
     imageUrl: (fullRow.image_url as string) ?? null,
     createdAt: (fullRow.created_at as Date).toISOString(),
-    
+    sender: {
+      displayName: (fullRow.sender_display_name as string) ?? null,
+      handle: (fullRow.sender_handle as string) ?? null,
+      avatarUrl: (fullRow.sender_avatar as string) ?? null,
+    },
     
   };
 }
