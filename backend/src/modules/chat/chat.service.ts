@@ -70,7 +70,11 @@ export async function listDirectMessages(params: {
     return rows.map((row) => ({
       id: row.id as number,
       senderUserId: row.sender_user_id as number,
-   
+      recipientUserId: row.recipient_user_id as number,
+      body: (row.body as string) ?? null,
+      imageUrl: (row.image_url as string) ?? null,
+      createdAt: (row.created_at as Date).toISOString(),
+    
   
  
 }
