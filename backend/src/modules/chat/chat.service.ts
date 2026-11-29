@@ -85,10 +85,18 @@ export async function listDirectMessages(params: {
         avatarUrl: (row.recipient_avatar as string) ?? null,
       },
     }));
- 
+  } catch (err) {
+    throw err;
+  }
 }
 
-
+export async function createDirectMessage(params: {
+  senderUserId: number;
+  recipientUserId: number;
+  body?: string | null;
+  imageUrl?: string | null;
+}) {
+  
 
 
 
