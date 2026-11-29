@@ -96,9 +96,14 @@ export async function createDirectMessage(params: {
   body?: string | null;
   imageUrl?: string | null;
 }) {
-  
+  const { senderUserId, recipientUserId } = params;
+  const rawBody = params?.body ?? "";
+  const trimmedBody = rawBody.trim();
+  const setImageUrl = params?.imageUrl ?? null;
 
-
+  if (!trimmedBody && !setImageUrl) {
+    throw new Error("Message body or image is required");
+  }
 
 
 
