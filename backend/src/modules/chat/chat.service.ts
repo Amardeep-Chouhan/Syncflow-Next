@@ -140,5 +140,15 @@ export async function createDirectMessage(params: {
     [row.id]
   );
 
+  const fullRow = fullRes.rows[0];
 
+  if (!fullRow) {
+    throw new Error("Failed to load inserted direct message (DM)");
+  }
 
+  return {
+    
+    
+    
+  };
+}
