@@ -59,7 +59,11 @@ export async function listDirectMessages(params: {
               OR
               (dm.sender_user_id = $2 AND dm.recipient_user_id = $1)
             ORDER BY dm.created_at DESC
-   
+            LIMIT $3
+
+            `,
+      [userId, otherUserId, setLimit]
+    );
 
 
 
