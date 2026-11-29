@@ -32,7 +32,11 @@ export async function listDirectMessages(params: {
   otherUserId: number;
   limit: number;
 }) {
-  
+  try {
+    const { userId, otherUserId, limit } = params;
+    const setLimit = Math.min(Math.max(limit || 50, 1), 200);
+
+   
 
 
 
