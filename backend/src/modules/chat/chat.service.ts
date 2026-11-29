@@ -74,7 +74,11 @@ export async function listDirectMessages(params: {
       body: (row.body as string) ?? null,
       imageUrl: (row.image_url as string) ?? null,
       createdAt: (row.created_at as Date).toISOString(),
-    
+      sender: {
+        displayName: (row.sender_display_name as string) ?? null,
+        handle: (row.sender_handle as string) ?? null,
+        avatarUrl: (row.sender_avatar as string) ?? null,
+      },
   
  
 }
