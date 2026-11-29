@@ -158,6 +158,10 @@ export async function createDirectMessage(params: {
       handle: (fullRow.sender_handle as string) ?? null,
       avatarUrl: (fullRow.sender_avatar as string) ?? null,
     },
-    
+    recipient: {
+      displayName: (fullRow.recipient_display_name as string) ?? null,
+      handle: (fullRow.recipient_handle as string) ?? null,
+      avatarUrl: (fullRow.recipient_avatar as string) ?? null,
+    },
   };
 }
