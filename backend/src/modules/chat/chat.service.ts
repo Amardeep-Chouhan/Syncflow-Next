@@ -27,7 +27,12 @@ export async function listChatUsers(currentUserId: number) {
   }
 }
 
-
+export async function listDirectMessages(params: {
+  userId: number;
+  otherUserId: number;
+  limit: number;
+}) {
+  
 
 
 
